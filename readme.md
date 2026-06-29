@@ -16,7 +16,15 @@ This repository follows Tomi Tokko's course Python Backend Web Development Cours
 
 * [Tested using Python 3.13](https://www.python.org)
 
+* [Sign up for free at OpenWeather](https://openweathermap.org)
+
 ## Installation
+
+Place your OpenWeather API key in your [.env](./.env.example).
+
+```bash
+cp .env.example .env
+```
 
 ```bash
 pip install virtualenv && \
