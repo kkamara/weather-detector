@@ -16,7 +16,7 @@ This repository follows Tomi Tokko's course Python Backend Web Development Cours
 
 * [Tested using Python 3.13](https://www.python.org)
 
-* [Sign up for free at OpenWeather](https://openweathermap.org)
+* [Sign up for your free API key at OpenWeather](https://openweathermap.org)
 
 ## Installation
 

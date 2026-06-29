@@ -6,18 +6,36 @@
   <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/css/bootstrap.min.css">
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
   <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/js/bootstrap.min.js"></script>
+
+  <style>
+    .nav-header {
+      text-decoration: none;
+      color: white;
+    }
+    .nav-header:hover {
+      text-decoration: none;
+      color: white;
+    }
+  </style>
 </head>
 <body>
   <nav class="row" style="background: grey; color: white;">
-    <div align="center"><h1 class="col-md-3 text-center">Weather Detector</h1></div>
+    <a href="/" class="nav-header" align="center"><h1 class="col-md-3 text-center">Weather Detector</h1></a>
   </nav>
   <br />
   <br />
   <center class="row">
     <form action="" method="post" class="col-md-6 col-md-offset-3">
       {% csrf_token %}
+      {{celcius}}
       <div class="input-group">
-        <input type="text" class="form-control" name="city" placeholder="Search">
+        <input
+          type="text"
+          class="form-control"
+          name="city"
+          placeholder="Search"
+          value="{{data.city}}"
+        >
         <div class="input-group-btn">
           <button class="btn btn-default" type="submit">
             <i class="glyphicon glyphicon-search"></i>
@@ -29,12 +47,18 @@
   <div class="row">
     {% if data.country_code %}
     <div class="col-md-6 col-md-offset-3">
-      <h1>{{city}}</h1>
-      <h3>country code : {{data.country_code}}</h3>
-        <h5>coordinate : {{data.coordinate}}</h5>
-        <h5>temp : {{data.temp}}</h5>
-        <h5>pressure : {{data.pressure}} </h5>
-        <h5>humidity : {{data.humidity}}</h5>
+      <h1>{{data.city|lower|capfirst}}</h1>
+      <h3>Country Code: {{data.country_code}}</h3>
+      <h5>Coordinates: {{data.coordinate}}</h5>
+      <h5>Kelvin Temperature: {{data.temp}}</h5>
+      <h5>Celcius Temperature: {{data.celcius}}</h5>
+      <h5>Farenheit Temperature: {{data.farenheit}}</h5>
+      <h5>Pressure: {{data.pressure}} </h5>
+      <h5>Humidity: {{data.humidity}}</h5>
+    </div>
+    {% elif data.error %}
+    <div class="col-md-6 col-md-offset-3">
+      <h3>Error: {{data.error}}</h3>
     </div>
     {% endif %}
   </div>
